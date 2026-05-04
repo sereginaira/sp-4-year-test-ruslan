@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Spotlight 4 | Космическая грамматика — все темы с играми</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #010118, #000000);
+      font-family: 'Segoe UI', 'Poppins', 'Comic Neue', 'Quicksand', sans-serif;
+      color: #f0f4ff;
+      padding: 20px;
+    }
+
+    .galaxy-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(3, 10, 30, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 2.5rem;
+      padding: 1.2rem;
+      box-shadow: 0 0 0 2px #5f7eff4d, 0 20px 35px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #ffd966, #b3e0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .topic-btn {
+      background: #0f1a3a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: bold;
+      color: #cae3ff;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .topic-btn.active {
+      background: #3a62f0;
+      box-shadow: 0 0 10px #809bff;
+      color: white;
+    }
+
+    .topic-content {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    .topic-content.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* грамматическая карточка */
+    .grammar-box {
+      background: #071433cc;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-bottom: 2rem;
+      border-left: 5px solid #ffbf69;
+    }
+
+    .grammar-box h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #010d2ea6;
+      border-radius: 1rem;
+      margin: 12px 0;
+    }
+
+    th, td {
+      border: 1px solid #4a6ea8;
+      padding: 8px;
+      text-align: left;
+    }
+
+    .example-sent {
+      background: #001c3d;
+      border-radius: 1rem;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-family: monospace;
+    }
+
+    /* тест */
+    .quiz-item {
+      background: #0f1f44cc;
+      border-radius: 1.5rem;
+      padding: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .opt {
+      background: #232e5a;
+      padding: 6px 18px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid transparent;
+    }
+
+    .opt.selected {
+      background: #ffaa33;
+      color: #0a0f2a;
+      border-color: white;
+      box-shadow: 0 0 6px gold;
+      font-weight: bold;
+    }
+
+    .check-test {
+      background: #ffaa44;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .test-feedback {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    /* Matching game */
+    .matching-game {
+      margin-top: 25px;
+      background: #071b3e;
+      border-radius: 2rem;
+      padding: 1rem;
+    }
+
+    .match-pairs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .match-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .match-item {
+      background: #152956;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 60px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .match-item.selected-match {
+      background: #ffaa44;
+      color: #010014;
+      font-weight: bold;
+    }
+
+    .match-item.matched {
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      display: none;
+    }
+
+    .reset-match {
+      background: #5f7eff;
+      border: none;
+      padding: 6px 20px;
+      border-radius: 40px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    .numerals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px,1fr));
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      background: #000b2a;
+      padding: 8px;
+      border-radius: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      margin-top: 30px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+<div class="galaxy-container">
+  <h1>🚀 SPOTLIGHT 4: Грамматический STARSHIP 🛸</h1>
+  <p style="text-align:center">Лексика из учебника + подробные правила, тесты и игра «Сопоставь части»</p>
+  <div id="topic-buttons" class="topic-tabs"></div>
+  <div id="topics-container"></div>
+  <footer>✨ Каждая тема содержит: грамматику с +/–/?, тест (кликабельные ответы) + игра «Соедини половинки» ✨</footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  //  Данные для каждой грамматической темы (8 тем, spotlight 4 лексика)
+  // --------------------------------------------------------------
+  const topicsData = [
+    { id: "pronouns", name: "📌 Местоимения",
+      grammarHtml: `
+        <h3>Личные и притяжательные местоимения (Personal & Possessive)</h3>
+        <table><tr><th>Личные (И.п.)</th><th>Объектн. падеж</th><th>Притяжат. (мой/твой...)</th><th>Перевод</th></tr>
+        <tr><td>I</td><td>me</td><td>my</td><td>я / меня / мой</td></tr>
+        <tr><td>you</td><td>you</td><td>your</td><td>ты / тебя / твой</td></tr>
+        <tr><td>he</td><td>him</td><td>his</td><td>он / его / его</td></tr>
+        <tr><td>she</td><td>her</td><td>her</td><td>она / её / её</td></tr>
+        <tr><td>it</td><td>it</td><td>its</td><td>оно / его, ей / его, её</td></tr>
+        <tr><td>we</td><td>us</td><td>our</td><td>мы / нас / наш</td></tr>
+        <tr><td>they</td><td>them</td><td>their</td><td>они / их / их</td></tr>
+        </table>
+        <div class="example-sent">➕ I have a dog. It is my dog.<br>➖ She doesn't like me.<br>❓ Is this your book?</div>
+      `,
+      test: [
+        { q: "______ am a pupil. (я)", correct: "I", options: ["I","He","She"] },
+        { q: "This is Tom. ______ sister is a doctor.", correct: "His", options: ["Her","His","Your"] },
+        { q: "Give ______ the pencil, please. (мне)", correct: "me", options: ["me","I","my"] },
+        { q: "We love ______ school. (нашу)", correct: "our", options: ["our","their","your"] },
+        { q: "The cat is sleeping. That is ______ bed.", correct: "its", options: ["its","her","it's"] }
+      ],
+      matchPairs: [
+        { left: "I like", right: "my cat." },
+        { left: "She gives", right: "me a present." },
+        { left: "Their house", right: "is big." },
+        { left: "We are", right: "students." }
+      ]
+    },
+    { id: "someany", name: "🍞 Some / Any & this/that",
+      grammarHtml: `<h3>Some / Any, указательные местоимения</h3>
+        <p><b>Some</b> — в утверждении: There are some apples. / <b>Any</b> — в вопросах и отрицаниях: Are there any apples? There aren't any apples.</p>
+        <p><b>This</b> (этот/эта), <b>These</b> (эти) – близко. <b>That</b> (тот/та), <b>Those</b> (те) – далеко.</p>
+        <div class="example-sent">➕ There is some bread.<br>➖ There isn't any milk.<br>❓ Is there any cheese?<br>This is a pen, that is a pencil.</div>
+      `,
+      test: [
+        { q: "There is ______ juice in the fridge.", correct:"some", options:["some","any","a"] },
+        { q: "Are there ______ eggs?", correct:"any", options:["some","any","an"] },
+        { q: "______ dog over there is black (та собака).", correct:"That", options:["This","That","These"] },
+        { q: "I don't have ______ friends in this city.", correct:"any", options:["some","any","a"] },
+        { q: "______ flowers here are beautiful (эти цветы).", correct:"These", options:["These","Those","This"] }
+      ],
+      matchPairs: [
+        { left: "There is", right: "some tea." },
+        { left: "Are there", right: "any biscuits?" },
+        { left: "This is", right: "my schoolbag." },
+        { left: "Those are", right: "big elephants." }
+      ]
+    },
+    { id: "modal", name: "⚡ Модальные глаголы",
+      grammarHtml: `<h3>CAN, MUST, HAVE TO</h3>
+        <p><b>CAN</b> (умею, могу): I can run. / Can you swim? / I can't fly.</p>
+        <p><b>MUST</b> (должен – своё решение): I must study. / You mustn't be late.</p>
+        <p><b>HAVE TO</b> (вынужден, правила): She has to wear a uniform. / Do we have to go?</p>
+        <div class="example-sent">➕ She can play the piano.<br>➖ He mustn't shout.<br>❓ Do you have to wake up early?</div>
+      `,
+      test: [
+        { q: "I ______ swim very well. (умею)", correct:"can", options:["can","must","have to"] },
+        { q: "You ______ stop at the red light. (правило дороги)", correct:"have to", options:["must","have to","can"] },
+        { q: "Mum says: 'You ______ clean your room!'", correct:"must", options:["must","have to","can"] },
+        { q: "______ you play football? – Yes, I can.", correct:"Can", options:["Must","Can","Have to"] },
+        { q: "She ______ go to the doctor yesterday. (была обязана по правилу)", correct:"had to", options:["must","had to","can"] }
+      ],
+      matchPairs: [
+        { left: "I can", right: "draw a picture." },
+        { left: "You must", right: "be quiet." },
+        { left: "We have to", right: "wear a uniform." },
+        { left: "Can he", right: "ride a bike?" }
+      ]
+    },
+    { id: "comparatives", name: "📈 Степени сравнения",
+      grammarHtml: `<h3>Сравнительная и превосходная степень</h3>
+        <p><b>Односложные прилагательные:</b> big → bigger → the biggest; small → smaller → the smallest.</p>
+        <p><b>Двусложные и более:</b> interesting → more interesting → the most interesting; beautiful → more beautiful.</p>
+        <p><b>Исключения:</b> good – better – the best; bad – worse – the worst; much/many – more – the most; little – less – the least.</p>
+        <div class="example-sent">➕ An elephant is bigger than a mouse.<br>➖ This book is less interesting.<br>❓ Is your brother taller than you?</div>
+      `,
+      test: [
+        { q: "This puzzle is ______ than that one. (лёгче)", correct:"easier", options:["easy","easier","the easiest"] },
+        { q: "He is the ______ student in our class. (хороший, превосх.)", correct:"best", options:["good","better","best"] },
+        { q: "My house is ______ (больше) than yours.", correct:"bigger", options:["big","bigger","the biggest"] },
+        { q: "Pluto is the ______ planet. (холодный, превосх.)", correct:"coldest", options:["colder","coldest","most cold"] },
+        { q: "She is ______ (более умная) than her brother.", correct:"more intelligent", options:["intelligenter","more intelligent","most intelligent"] }
+      ],
+      matchPairs: [
+        { left: "The cat is", right: "smaller than the dog." },
+        { left: "This is the", right: "most beautiful flower." },
+        { left: "My marks are", right: "better than yours." },
+        { left: "Today is", right: "hotter than yesterday." }
+      ]
+    },
+    { id: "numerals", name: "🔢 Числительные (1-1000)",
+      grammarHtml: `<h3>Количественные числительные 1-1000</h3><div class="numerals-grid" id="numeralsList"></div><p>Порядковые: 1st first, 2nd second, 3rd third, 4th fourth, 5th fifth, 20th twentieth, 100th hundredth.</p>`,
+      test: [
+        { q: "Seven + eight = ______.", correct:"fifteen", options:["fifteen","sixteen","seventeen"] },
+        { q: "There are ______ days in a week.", correct:"seven", options:["seven","seventh","seventeen"] },
+        { q: "Today is my ______ birthday. (2nd)", correct:"second", options:["two","second","the second"] },
+        { q: "One hundred + three hundred = ______.", correct:"four hundred", options:["four hundred","four hundreds","400th"] },
+        { q: "The ______ month is December. (12th)", correct:"twelfth", options:["twelve","twelfth","twelveth"] }
+      ],
+      matchPairs: [
+        { left: "Twenty plus ten", right: "is thirty." },
+        { left: "The first month", right: "is January." },
+        { left: "One hundred", right: "is 100." },
+        { left: "Three hundred", right: "is 300." }
+      ]
+    },
+    { id: "presentsimple", name: "📅 Present Simple",
+      grammarHtml: `<h3>Present Simple (регулярные действия)</h3>
+        <p>Утверждение: I/you/we/they + V; he/she/it + V-s/es. Отрицание: don't / doesn't + V. Вопрос: Do/Does + подлежащее + V?</p>
+        <div class="example-sent">➕ I play tennis every Sunday. He plays football.<br>➖ They don't like milk. She doesn't read comics.<br>❓ Do you go to school? Does she sing well?</div>
+      `,
+      test: [
+        { q: "She ______ (read) books every evening.", correct:"reads", options:["read","reads","is reading"] },
+        { q: "We ______ (not/like) spiders.", correct:"don't like", options:["don't like","doesn't like","not like"] },
+        { q: "______ he play the piano?", correct:"Does", options:["Do","Does","Is"] },
+        { q: "My sister always ______ (brush) her teeth.", correct:"brushes", options:["brush","brushes","brushs"] },
+        { q: "I ______ (get up) at 7 o'clock every day.", correct:"get up", options:["get up","gets up","am getting up"] }
+      ],
+      matchPairs: [
+        { left: "He often", right: "plays computer games." },
+        { left: "They don't", right: "eat meat." },
+        { left: "Does your mum", right: "work in a hospital?" },
+        { left: "She always", right: "helps her friends." }
+      ]
+    },
+    { id: "pastsimple", name: "🌙 Past Simple",
+      grammarHtml: `<h3>Past Simple (правильные и неправильные глаголы)</h3>
+        <p>Правильные: +ed. Неправильные формы: go – went, see – saw, have – had, eat – ate, buy – bought, do – did.</p>
+        <div class="example-sent">➕ I played chess yesterday. She went to the zoo.<br>➖ He didn't watch TV. We didn't see a comet.<br>❓ Did you visit grandma? Where did you go?</div>
+      `,
+      test: [
+        { q: "Yesterday I ______ (play) basketball.", correct:"played", options:["play","played","plaied"] },
+        { q: "We ______ (go) to the park last week.", correct:"went", options:["go","went","gone"] },
+        { q: "She ______ (not/eat) her breakfast this morning.", correct:"didn't eat", options:["didn't eat","don't eat","doesn't eat"] },
+        { q: "______ you see the film yesterday?", correct:"Did", options:["Do","Does","Did"] },
+        { q: "They ______ (be) happy at the party.", correct:"were", options:["was","were","are"] }
+      ],
+      matchPairs: [
+        { left: "I bought", right: "a new toy yesterday." },
+        { left: "She didn't", right: "sleep well." },
+        { left: "Did they", right: "visit the museum?" },
+        { left: "We had", right: "lunch at 1 o'clock." }
+      ]
+    },
+    { id: "futuresimple", name: "🔮 Future Simple",
+      grammarHtml: `<h3>Future Simple (действия в будущем)</h3>
+        <p>will + глагол. Отрицание: won't. Вопрос: Will + подлежащее + V?</p>
+        <div class="example-sent">➕ I will travel to space next year.<br>➖ She won't be late.<br>❓ Will you help me with homework?</div>
+      `,
+      test: [
+        { q: "Tomorrow I ______ (visit) my granny.", correct:"will visit", options:["visit","visited","will visit"] },
+        { q: "He ______ (not/be) at school next Monday.", correct:"won't be", options:["willn't be","won't be","isn't"] },
+        { q: "______ you open the window, please?", correct:"Will", options:["Do","Are","Will"] },
+        { q: "We ______ (have) a test next week.", correct:"will have", options:["have","had","will have"] },
+        { q: "I think it ______ (rain) tomorrow.", correct:"will rain", options:["rains","rained","will rain"] }
+      ],
+      matchPairs: [
+        { left: "I will", right: "call you later." },
+        { left: "She won't", right: "forget your birthday." },
+        { left: "Will they", right: "arrive on time?" },
+        { left: "We will", right: "be astronauts one day." }
+      ]
+    }
+  ];
+
+  // Генерация числительных 1-1000 (компактно)
+  function generateNumeralsHTML() {
+    let html = '';
+    for (let i = 1; i <= 20; i++) {
+      html += `<div>${i} – ${numberToWord(i)}</div>`;
+    }
+    for (let i = 30; i <= 100; i+=10) {
+      html += `<div>${i} – ${numberToWord(i)}</div>`;
+    }
+    html += `<div>100 – one hundred</div><div>200 – two hundred</div><div>300 – three hundred</div><div>400 – four hundred</div><div>500 – five hundred</div><div>600 – six hundred</div><div>700 – seven hundred</div><div>800 – eight hundred</div><div>900 – nine hundred</div><div>1000 – one thousand</div>`;
+    return html;
+  }
+  function numberToWord(num) {
+    const ones = ['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+    const tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+    if (num < 20) return ones[num];
+    if (num < 100) return tens[Math.floor(num/10)] + (num%10 ? '-'+ones[num%10] : '');
+    return '...';
+  }
+
+  // отрисовка вкладок
+  const container = document.getElementById("topics-container");
+  const btnContainer = document.getElementById("topic-buttons");
+
+  function renderAllTopics() {
+    btnContainer.innerHTML = '';
+    container.innerHTML = '';
+    topicsData.forEach((topic, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'topic-btn';
+      if (idx === 0) btn.classList.add('active');
+      btn.textContent = topic.name;
+      btn.dataset.id = topic.id;
+      btn.addEventListener('click', () => switchTopic(topic.id));
+      btnContainer.appendChild(btn);
+
+      const topicDiv = document.createElement('div');
+      topicDiv.id = `topic-${topic.id}`;
+      topicDiv.className = 'topic-content';
+      if (idx === 0) topicDiv.classList.add('active');
+      // добавим грамматику, тест, игру
+      let numeralsExtra = '';
+      if (topic.id === 'numerals') {
+        numeralsExtra = `<script>document.getElementById('numeralsList') && (document.getElementById('numeralsList').innerHTML = \`${generateNumeralsHTML()}\`);<\/script>`;
+      }
+      topicDiv.innerHTML = `
+        <div class="grammar-box">
+          ${topic.grammarHtml}
+          ${numeralsExtra}
+        </div>
+        <div class="quiz-section" data-topic="${topic.id}">
+          <h3>📝 Тест: выбери правильный ответ</h3>
+          <div id="test-${topic.id}"></div>
+          <button class="check-test" data-testid="${topic.id}">✨ Проверить тест ✨</button>
+          <div id="feedback-${topic.id}" class="test-feedback"></div>
+        </div>
+        <div class="matching-game" data-matchtopic="${topic.id}">
+          <h3>🎯 Сопоставь половинки предложений</h3>
+          <div id="match-${topic.id}" class="match-pairs"></div>
+          <button class="reset-match" data-reset="${topic.id}">🔄 Перемешать заново</button>
+        </div>
+      `;
+      container.appendChild(topicDiv);
+      // заполняем тест
+      buildTestForTopic(topic.id, topic.test);
+      // заполняем игру
+      buildMatchingGame(topic.id, topic.matchPairs);
+    });
+    // для числительных заполнить сетку после рендера
+    if(document.getElementById('numeralsList')) {
+      document.getElementById('numeralsList').innerHTML = generateNumeralsHTML();
+    }
+  }
+
+  function buildTestForTopic(topicId, questions) {
+    const containerTest = document.getElementById(`test-${topicId}`);
+    if(!containerTest) return;
+    containerTest.innerHTML = '';
+    questions.forEach((q, idx) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-item';
+      div.innerHTML = `
+        <div>${idx+1}. ${q.q}</div>
+        <div class="options" data-qidx="${idx}">
+          ${q.options.map(opt => `<span class="opt" data-val="${opt}">${opt}</span>`).join(' ')}
+        </div>
+      `;
+      containerTest.appendChild(div);
+    });
+    // Добавляем обработчики для кликабельных ответов (подсветка и сохранение)
+    containerTest.querySelectorAll('.opt').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        const parentOptions = opt.parentElement;
+        const allOpts = parentOptions.querySelectorAll('.opt');
+        allOpts.forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        // сохраняем выбранное значение в атрибут
+        parentOptions.dataset.selected = opt.dataset.val;
+      });
+    });
+    // кнопка проверки
+    const checkBtn = document.querySelector(`.check-test[data-testid="${topicId}"]`);
+    if(checkBtn) {
+      checkBtn.replaceWith(checkBtn.cloneNode(true));
+      const newBtn = document.querySelector(`.check-test[data-testid="${topicId}"]`);
+      newBtn.addEventListener('click', () => checkTest(topicId, questions));
+    }
+  }
+
+  function checkTest(topicId, questions) {
+    let correctCount = 0;
+    const testContainer = document.getElementById(`test-${topicId}`);
+    if(!testContainer) return;
+    for(let i=0;i<questions.length;i++) {
+      const optionsDiv = testContainer.querySelector(`.quiz-item .options[data-qidx="${i}"]`);
+      if(optionsDiv && optionsDiv.dataset.selected) {
+        if(optionsDiv.dataset.selected === questions[i].correct) correctCount++;
+      }
+    }
+    const feedback = document.getElementById(`feedback-${topicId}`);
+    feedback.innerHTML = `✅ Правильных ответов: ${correctCount} из ${questions.length}. ${correctCount === questions.length ? '🚀 Отлично!' : '📖 Повтори правило!'}`;
+  }
+
+  // игра сопоставления
+  function buildMatchingGame(topicId, pairs) {
+    const matchDiv = document.getElementById(`match-${topicId}`);
+    if(!matchDiv) return;
+    let leftItems = pairs.map((p, idx) => ({ id: idx, text: p.left, side: 'left', pairId: idx }));
+    let rightItems = pairs.map((p, idx) => ({ id: idx, text: p.right, side: 'right', pairId: idx }));
+    let state = {
+      left: leftItems,
+      right: rightItems,
+      selectedSide: null,
+      selectedId: null,
+      matchedLeft: new Set(),
+      matchedRight: new Set()
+    };
+    function shuffleArray(arr) {
+      for(let i=arr.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    function renderMatch() {
+      matchDiv.innerHTML = `
+        <div class="match-col"><h4>Начало</h4><div id="left-col-${topicId}"></div></div>
+        <div class="match-col"><h4>Конец</h4><div id="right-col-${topicId}"></div></div>
+      `;
+      const leftCol = document.getElementById(`left-col-${topicId}`);
+      const rightCol = document.getElementById(`right-col-${topicId}`);
+      const unMatchedLeft = state.left.filter(item => !state.matchedLeft.has(item.id));
+      const unMatchedRight = state.right.filter(item => !state.matchedRight.has(item.id));
+      shuffleArray(unMatchedLeft);
+      shuffleArray(unMatchedRight);
+      unMatchedLeft.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'match-item';
+        if(state.selectedSide === 'left' && state.selectedId === item.id) el.classList.add('selected-match');
+        el.textContent = item.text;
+        el.dataset.side = 'left';
+        el.dataset.id = item.id;
+        el.addEventListener('click', () => onMatchClick(topicId, item.id, 'left', item.pairId));
+        leftCol.appendChild(el);
+      });
+      unMatchedRight.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'match-item';
+        if(state.selectedSide === 'right' && state.selectedId === item.id) el.classList.add('selected-match');
+        el.textContent = item.text;
+        el.dataset.side = 'right';
+        el.dataset.id = item.id;
+        el.addEventListener('click', () => onMatchClick(topicId, item.id, 'right', item.pairId));
+        rightCol.appendChild(el);
+      });
+    }
+    window[`matchState_${topicId}`] = state;
+    window[`matchRender_${topicId}`] = renderMatch;
+    window[`matchOnClick_${topicId}`] = (id, side, pairId) => {
+      const st = window[`matchState_${topicId}`];
+      if(st.selectedSide === null) {
+        st.selectedSide = side;
+        st.selectedId = id;
+        renderMatch();
+      } else {
+        const firstSide = st.selectedSide;
+        const firstPair = st.selectedId;
+        const firstItem = st[firstSide].find(i => i.id === firstPair);
+        const secondItem = st[side].find(i => i.id === id);
+        if(firstItem && secondItem && firstItem.pairId === secondItem.pairId && firstSide !== side) {
+          st.matchedLeft.add(firstSide === 'left' ? firstPair : id);
+          st.matchedRight.add(firstSide === 'right' ? firstPair : id);
+          if(firstSide === 'left') st.matchedLeft.add(firstPair);
+          else st.matchedRight.add(firstPair);
+          if(side === 'left') st.matchedLeft.add(id);
+          else st.matchedRight.add(id);
+        }
+        st.selectedSide = null;
+        st.selectedId = null;
+        renderMatch();
+        if(st.matchedLeft.size === st.left.length) {
+          const feedbackMatch = document.querySelector(`#match-${topicId}`).parentElement.querySelector('.test-feedback');
+          if(feedbackMatch) feedbackMatch.innerHTML = '🎉 Отлично! Все пары собраны! 🎉';
+          else document.getElementById(`feedback-${topicId}`).innerHTML += '<br>🎉 Игра завершена!';
+        }
+      }
+    };
+    window.onMatchClick = (topicId, id, side, pairId) => {
+      window[`matchOnClick_${topicId}`](id, side, pairId);
+    };
+    renderMatch();
+    const resetBtn = document.querySelector(`.reset-match[data-reset="${topicId}"]`);
+    if(resetBtn) {
+      resetBtn.replaceWith(resetBtn.cloneNode(true));
+      const newReset = document.querySelector(`.reset-match[data-reset="${topicId}"]`);
+      newReset.addEventListener('click', () => {
+        window[`matchState_${topicId}`] = {
+          left: pairs.map((p, idx) => ({ id: idx, text: p.left, side: 'left', pairId: idx })),
+          right: pairs.map((p, idx) => ({ id: idx, text: p.right, side: 'right', pairId: idx })),
+          selectedSide: null,
+          selectedId: null,
+          matchedLeft: new Set(),
+          matchedRight: new Set()
+        };
+        window[`matchRender_${topicId}`]();
+      });
+    }
+  }
+
+  function switchTopic(id) {
+    document.querySelectorAll('.topic-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(`topic-${id}`).classList.add('active');
+    document.querySelectorAll('.topic-btn').forEach(btn => btn.classList.remove('active'));
+    Array.from(document.querySelectorAll('.topic-btn')).find(btn => btn.dataset.id === id).classList.add('active');
+    if(id === 'numerals' && document.getElementById('numeralsList') && !document.getElementById('numeralsList').innerHTML) {
+      document.getElementById('numeralsList').innerHTML = generateNumeralsHTML();
+    }
+  }
+
+  renderAllTopics();
+</script>
+</body>
+</html>
